@@ -180,11 +180,29 @@ const STATUS_BY_ID = {
         kind: "reserved"
     },
     "6": {
-        name: "Тех. обслуживание",
-        color: "#2196F3",
-        kind: "maintenance"
+        name: "Забронирован",
+        color: "#F20D0D",
+        kind: "reserved"
     }
 };
+
+const SESSION_MAP_STATUS_IDS = new Set([0, 1, 2, 3, 4]);
+
+function getMapStatusId(pc) {
+    if (!pc || pc.map_status == null || pc.map_status === '') {
+        return null;
+    }
+
+    const parsed = Number(pc.map_status);
+
+    return Number.isFinite(parsed) ? parsed : null;
+}
+
+function hasActiveSession(pc) {
+    const mapStatus = getMapStatusId(pc);
+
+    return mapStatus !== null && SESSION_MAP_STATUS_IDS.has(mapStatus);
+}
 
 function getComputerState(pc) {
     if (!pc || typeof pc !== 'object') {
@@ -192,25 +210,21 @@ function getComputerState(pc) {
     }
 
     const rawState = String(pc.status || pc.state || pc.machine_status || pc.map_status || '').toLowerCase();
+    const mapStatus = getMapStatusId(pc);
 
-    if (Number(pc.work_mode) === 1) {
+    if (
+        Number(pc.work_mode) === 1 ||
+        Boolean(pc.is_tech_user) ||
+        [pc.is_in_maintenance, pc.in_maintenance, pc.maintenance, pc.tech_service, pc.is_maintenance].some(Boolean) ||
+        [pc.is_booked, pc.booked, pc.reserved, pc.is_reserved, pc.isBooked].some(Boolean) ||
+        rawState.includes('maintenance') ||
+        rawState.includes('tech') ||
+        rawState.includes('book') ||
+        rawState.includes('reserved') ||
+        mapStatus === 5 ||
+        mapStatus === 6
+    ) {
         return 'reserved';
-    }
-
-    if ([pc.is_in_maintenance, pc.in_maintenance, pc.maintenance, pc.tech_service, pc.is_maintenance].some(Boolean) || rawState.includes('maintenance') || rawState.includes('tech')) {
-        return 'maintenance';
-    }
-
-    if ([pc.is_booked, pc.booked, pc.reserved, pc.is_reserved, pc.isBooked].some(Boolean) || rawState.includes('book') || rawState.includes('reserved')) {
-        return 'reserved';
-    }
-
-    if (String(pc.map_status) === '5') {
-        return 'reserved';
-    }
-
-    if (String(pc.map_status) === '6') {
-        return 'maintenance';
     }
 
     return null;
@@ -527,16 +541,22 @@ function getLoadErrorMessage(err) {
 }
 
 function getStatusInfo(pc) {
-    const specialState = getComputerState(pc);
+    const mapStatus = getMapStatusId(pc);
 
-    if (specialState === 'maintenance') {
-        return {
-            id: 'maintenance',
-            name: 'Тех. обслуживание',
-            color: '#2196F3',
-            kind: 'maintenance'
-        };
+    // Слой 1 (высший): активная сессия — логин (1..4) или чек (0)
+    if (mapStatus !== null && SESSION_MAP_STATUS_IDS.has(mapStatus)) {
+        const sessionStatus = STATUS_BY_ID[mapStatus];
+
+        if (sessionStatus) {
+            return {
+                id: mapStatus,
+                ...sessionStatus
+            };
+        }
     }
+
+    // Слой 2: бронь / тех. режим (work_mode === 1, is_tech_user и флаги тех. режима/брони)
+    const specialState = getComputerState(pc);
 
     if (specialState === 'reserved') {
         return {
@@ -547,18 +567,16 @@ function getStatusInfo(pc) {
         };
     }
 
-    const mapStatus = Number(pc.map_status);
-    const status = STATUS_BY_ID[mapStatus];
-
-    if (status) {
+    // Слой 3 (нижний): базовые и сервисные статусы карты
+    if (mapStatus !== null && STATUS_BY_ID[mapStatus]) {
         return {
             id: mapStatus,
-            ...status
+            ...STATUS_BY_ID[mapStatus]
         };
     }
 
     return {
-        id: pc.map_status,
+        id: pc?.map_status,
         name: "Неизвестно",
         color: "#2A2A2A",
         kind: "offline"
@@ -810,9 +828,9 @@ function updateCounters(pcs) {
 
     pcs.forEach(pc => {
         const status = getStatus(pc);
-        if (status === 'free' || status === 'offline'  || status === 'reserved') {
+        if (status === 'free' || status === 'offline') {
             free++;
-        } else if (status === 'busy' || status === 'maintenance' || status === 'service') {
+        } else if (status === 'busy' || status === 'reserved' || status === 'maintenance' || status === 'service') {
             busy++;
         }
     });
@@ -1312,7 +1330,7 @@ async function fetchBulkTable() {
 }
 
 async function getSoonPCs(pcs) {
-    const busyPCs = pcs.filter(pc => getStatus(pc) === "busy");
+    const busyPCs = pcs.filter(hasActiveSession);
     if (busyPCs.length === 0) return [];
     try {
         const table = await fetchBulkTable();
