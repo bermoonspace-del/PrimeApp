@@ -491,7 +491,10 @@ function normalizePCs(json) {
 }
 
 function isComputer(item) {
-    return Number(item?.object_type_id) === 0;
+    if (Number(item?.object_type_id) !== 0) return false;
+    const num = Number(item?.num);
+    if (Number.isFinite(num) && num >= 31 && num <= 35) return false;
+    return true;
 }
 
 function getStatusSummary(pcs) {
@@ -525,7 +528,7 @@ function getStatus(pc) {
 function isVipComputer(pc) {
     const number = Number(pc.num);
 
-    return Number.isFinite(number) && number >= 8 && number <= 107;
+    return Number.isFinite(number) && number >= 8 && number <= 108;
 }
 
 function renderPCs(pcs) {
@@ -783,7 +786,7 @@ function getZoneForPC(num) {
     if (num == null) return null;
     const n = Number(num);
     if (!Number.isFinite(n)) return null;
-    if (n >= 1 && n <= 35) return '1-35';
+    if (n >= 1 && n <= 30) return '1-30';
     if (n >= 36 && n <= 65) return '36-65';
     if (n >= 66 && n <= 70) return '66-70';
     if (n >= 71 && n <= 75) return '71-75';
@@ -791,13 +794,14 @@ function getZoneForPC(num) {
     if (n === 77) return '77';
     if (n === 78) return '78';
     if (n >= 79 && n <= 88) return '79-88';
-    if (n >= 89 && n <= 92) return '89-92';
-    if (n >= 97 && n <= 98) return '97-98';
-    if (n >= 99 && n <= 100) return '99-100';
-    if (n >= 93 && n <= 95) return '93-95';
-    if (n === 96) return '96';
-    if (n >= 114 && n <= 115) return '114-115';
-    if (n >= 105 && n <= 109) return '105-109';
+    if (n >= 89 && n <= 91) return '89-91';
+    if (n >= 92 && n <= 94) return '92-94';
+    if (n === 95) return '95';
+    if (n >= 96 && n <= 97) return '96-97';
+    if (n >= 98 && n <= 99) return '98-99';
+    if (n >= 100 && n <= 104) return '100-104';
+    if (n >= 105 && n <= 106) return '105-106';
+    if (n >= 107 && n <= 108) return '107-108';
     return null;
 }
 

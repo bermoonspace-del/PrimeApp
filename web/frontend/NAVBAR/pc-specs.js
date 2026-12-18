@@ -1077,6 +1077,21 @@ window.PRIME_SPECS = {
     "Кресло": "DxRacer Master"
    }
   },
+  "duo4": {
+   "title": "Duo 4",
+   "badge": "610Hz / 2 места",
+   "specs": {
+    "Процессор": "AMD Ryzen 7 9800X3D",
+    "Видеокарта": "Gigabyte RTX 5070",
+    "Оперативная память": "Kingston 32Gb DDR5 5600MHz",
+    "Монитор": "Asus 610Hz + кронштейн",
+    "Клавиатура": "Logitech G PRO X2 TKL Rapid",
+    "Мышь": "Logitech G PRO X2 Superstrike",
+    "Наушники": "HyperX Cloud 3 S Wireless",
+    "Коврик": "Zowie G-SR-SE",
+    "Кресло": "DxRacer Master"
+   }
+  },
   "solo4": {
    "title": "Solo 4",
    "badge": "600Hz / 1 место",
@@ -1808,21 +1823,22 @@ window.PRIME_ZONE_MAP = {
   "157": "standard"
  },
  "muhamedh": {
-  "1-35": "standard1",
+  "1-30": "standard1",
   "36-65": "standard2",
   "66-70": "bootcamp1",
   "71-75": "bootcamp2",
   "79-88": "vip1",
-  "89-92": "squad",
-  "99-100": "duo3",
-  "105-109": "vip2",
-  "97-98": "duo",
+  "89-91": "trio",
+  "92-94": "trio2",
+  "95": "solo4",
+  "96-97": "duo",
+  "98-99": "duo3",
+  "100-104": "vip2",
+  "105-106": "duo4",
+  "107-108": "duo2",
   "78": "solo2",
   "77": "solo1",
-  "76": "solo3",
-  "96": "solo4",
-  "93-95": "trio2",
-  "114-115": "duo2"
+  "76": "solo3"
  },
  "molda": {
   "standard-1": "standard1",

@@ -59,36 +59,38 @@
       </style>
     </defs>
     <g transform="translate(0, -380)">
-    <rect class="zone" data-zone="1-35" x="740" y="-870" width="850" height="950" rx="12"/>
-    <text class="zone-label" x="1150" y="130" text-anchor="middle">Standart</text>
+    <rect class="zone" data-zone="1-30" x="740" y="-870" width="850" height="820" rx="12"/>
+    <text class="zone-label" x="1150" y="0" text-anchor="middle">Standart</text>
     <rect class="zone" data-zone="36-65" x="-300" y="530" width="1220" height="500" rx="12"/>
     <text class="zone-label" x="300" y="1100" text-anchor="middle">Comfort</text>
-    <rect class="zone" data-zone="66-70" x="-110" y="-420" width="110" height="550" rx="12"/>
-    <text class="zone-label" x="320" y="-450" text-anchor="middle">Bootcamp 1</text>
-    <rect class="zone" data-zone="71-75" x="255" y="-420" width="110" height="550" rx="12"/>
+    <rect class="zone" data-zone="71-75" x="-110" y="-420" width="110" height="550" rx="12"/>
     <text class="zone-label" x="-50" y="-450" text-anchor="middle">Bootcamp 2</text>
+    <rect class="zone" data-zone="66-70" x="255" y="-420" width="110" height="550" rx="12"/>
+    <text class="zone-label" x="320" y="-450" text-anchor="middle">Bootcamp 1</text>
     <rect class="zone" data-zone="79-88" x="-250" y="-800" width="600" height="250" rx="12"/>
     <text class="zone-label" x="70" y="-830" text-anchor="middle">VIP 1</text>
-    <rect class="zone" data-zone="89-92" x="325" y="-1380" width="130" height="500" rx="12"/>
-    <text class="zone-label" x="390" y="-1410" text-anchor="middle">Squad 1</text>
-    <rect class="zone" data-zone="99-100" x="-150" y="350" width="215" height="100" rx="12"/>
+    <rect class="zone" data-zone="89-91" x="325" y="-1260" width="130" height="380" rx="12"/>
+    <text class="zone-label" x="390" y="-1290" text-anchor="middle">TRIO 1</text>
+    <rect class="zone" data-zone="98-99" x="-150" y="350" width="215" height="100" rx="12"/>
     <text class="zone-label" x="-43" y="490" text-anchor="middle">DUO 3</text>
-    <rect class="zone" data-zone="105-109" x="-345" y="-1400" width="430" height="430" rx="12"/>
+    <rect class="zone" data-zone="100-104" x="-345" y="-1400" width="430" height="430" rx="12"/>
     <text class="zone-label" x="-120" y="-1430" text-anchor="middle">VIP 2</text>
-    <rect class="zone" data-zone="97-98" x="280" y="350" width="210" height="100" rx="12"/>
+    <rect class="zone" data-zone="96-97" x="280" y="350" width="210" height="100" rx="12"/>
     <text class="zone-label" x="380" y="490" text-anchor="middle">DUO 1</text>
     <rect class="zone" data-zone="78" x="1125" y="455" width="110" height="110" rx="12"/>
     <text class="zone-label" x="1180" y="425" text-anchor="middle">SOLO 2</text>
     <rect class="zone" data-zone="77" x="1340" y="455" width="110" height="110" rx="12"/>
     <text class="zone-label" x="1395" y="425" text-anchor="middle">SOLO 1</text>
-    <rect class="zone" data-zone="96" x="1125" y="645" width="110" height="110" rx="12"/>
+    <rect class="zone" data-zone="95" x="1125" y="645" width="110" height="110" rx="12"/>
     <text class="zone-label" x="1180" y="615" text-anchor="middle">SOLO 4</text>
     <rect class="zone" data-zone="76" x="1340" y="645" width="110" height="110" rx="12"/>
     <text class="zone-label" x="1395" y="615" text-anchor="middle">SOLO 3</text>
-    <rect class="zone" data-zone="93-95" x="-150" y="210" width="315" height="100" rx="12"/>
+    <rect class="zone" data-zone="92-94" x="-150" y="210" width="315" height="100" rx="12"/>
     <text class="zone-label" x="7" y="180" text-anchor="middle">TRIO 2</text>
-    <rect class="zone" data-zone="114-115" x="280" y="210" width="210" height="100" rx="12"/>
+    <rect class="zone" data-zone="107-108" x="280" y="210" width="210" height="100" rx="12"/>
     <text class="zone-label" x="385" y="180" text-anchor="middle">DUO 2</text>
+    <rect class="zone" data-zone="105-106" x="605" y="210" width="210" height="100" rx="12"/>
+    <text class="zone-label" x="710" y="180" text-anchor="middle">DUO 4</text>
     </g>
   </svg>
 
@@ -96,7 +98,7 @@
   <div id="map-message" class="map-message" hidden></div>
 
   <div class="map-legend" aria-label="Легенда карты">
-    <div class="legend-title">Всего:107</div>
+    <div class="legend-title">Всего:103</div>
     <div class="legend-counters">
         <span class="counter counter-free">Свободно: <span id="free-count">0</span></span>
         <span class="counter counter-busy">Занято: <span id="busy-count">0</span></span>
@@ -127,7 +129,7 @@
         <div class="zone-dropdown-menu" id="zone-dropdown-menu" hidden>
             <div class="zone-section">
                 <div class="zone-section-title">Standart</div>
-                <div class="zone-pc-list" id="zone-1-35"></div>
+                <div class="zone-pc-list" id="zone-1-30"></div>
             </div>
             <div class="zone-section">
                 <div class="zone-section-title">Comfort</div>
@@ -146,24 +148,28 @@
                 <div class="zone-pc-list" id="zone-79-88"></div>
             </div>
             <div class="zone-section">
-                <div class="zone-section-title">Squad 1</div>
-                <div class="zone-pc-list" id="zone-89-92"></div>
-            </div>
-            <div class="zone-section">
-                <div class="zone-section-title">DUO 3</div>
-                <div class="zone-pc-list" id="zone-99-100"></div>
+                <div class="zone-section-title">Trio 1</div>
+                <div class="zone-pc-list" id="zone-89-91"></div>
             </div>
             <div class="zone-section">
                 <div class="zone-section-title">Trio 2</div>
-                <div class="zone-pc-list" id="zone-93-95"></div>
+                <div class="zone-pc-list" id="zone-92-94"></div>
             </div>
             <div class="zone-section">
                 <div class="zone-section-title">DUO 1</div>
-                <div class="zone-pc-list" id="zone-97-98"></div>
+                <div class="zone-pc-list" id="zone-96-97"></div>
             </div>
             <div class="zone-section">
                 <div class="zone-section-title">DUO 2</div>
-                <div class="zone-pc-list" id="zone-114-115"></div>
+                <div class="zone-pc-list" id="zone-107-108"></div>
+            </div>
+            <div class="zone-section">
+                <div class="zone-section-title">DUO 3</div>
+                <div class="zone-pc-list" id="zone-98-99"></div>
+            </div>
+            <div class="zone-section">
+                <div class="zone-section-title">DUO 4</div>
+                <div class="zone-pc-list" id="zone-105-106"></div>
             </div>
             <div class="zone-section">
                 <div class="zone-section-title">SOLO 1</div>
@@ -179,11 +185,11 @@
             </div>
             <div class="zone-section">
                 <div class="zone-section-title">SOLO 4</div>
-                <div class="zone-pc-list" id="zone-96"></div>
+                <div class="zone-pc-list" id="zone-95"></div>
             </div>
             <div class="zone-section">
                 <div class="zone-section-title">VIP 2</div>
-                <div class="zone-pc-list" id="zone-105-109"></div>
+                <div class="zone-pc-list" id="zone-100-104"></div>
             </div>
         </div>
     </div>
@@ -202,21 +208,22 @@ let cachedTokenAt=0;
 let inFlight=false;
 
 const zoneElements = {
-  '1-35': document.getElementById('zone-1-35'),
+  '1-30': document.getElementById('zone-1-30'),
   '36-65': document.getElementById('zone-36-65'),
   '66-70': document.getElementById('zone-66-70'),
   '71-75': document.getElementById('zone-71-75'),
   '76': document.getElementById('zone-76'),
   '77': document.getElementById('zone-77'),
   '78': document.getElementById('zone-78'),
-  '96': document.getElementById('zone-96'),
   '79-88': document.getElementById('zone-79-88'),
-  '89-92': document.getElementById('zone-89-92'),
-  '97-98': document.getElementById('zone-97-98'),
-  '99-100': document.getElementById('zone-99-100'),
-  '93-95': document.getElementById('zone-93-95'),
-  '114-115': document.getElementById('zone-114-115'),
-  '105-109': document.getElementById('zone-105-109')
+  '89-91': document.getElementById('zone-89-91'),
+  '92-94': document.getElementById('zone-92-94'),
+  '95': document.getElementById('zone-95'),
+  '96-97': document.getElementById('zone-96-97'),
+  '98-99': document.getElementById('zone-98-99'),
+  '100-104': document.getElementById('zone-100-104'),
+  '105-106': document.getElementById('zone-105-106'),
+  '107-108': document.getElementById('zone-107-108')
 };
 
 const zoneDropdown = document.getElementById('zone-dropdown');
@@ -226,7 +233,7 @@ function getZoneForPC(num) {
   if (num == null) return null;
   const n = Number(num);
   if (!Number.isFinite(n)) return null;
-  if (n >= 1 && n <= 35) return '1-35';
+  if (n >= 1 && n <= 30) return '1-30';
   if (n >= 36 && n <= 65) return '36-65';
   if (n >= 66 && n <= 70) return '66-70';
   if (n >= 71 && n <= 75) return '71-75';
@@ -234,13 +241,14 @@ function getZoneForPC(num) {
   if (n === 77) return '77';
   if (n === 78) return '78';
   if (n >= 79 && n <= 88) return '79-88';
-  if (n >= 89 && n <= 92) return '89-92';
-  if (n >= 97 && n <= 98) return '97-98';
-  if (n >= 99 && n <= 100) return '99-100';
-  if (n >= 93 && n <= 95) return '93-95';
-  if (n === 96) return '96';
-  if (n >= 114 && n <= 115) return '114-115';
-  if (n >= 105 && n <= 109) return '105-109';
+  if (n >= 89 && n <= 91) return '89-91';
+  if (n >= 92 && n <= 94) return '92-94';
+  if (n === 95) return '95';
+  if (n >= 96 && n <= 97) return '96-97';
+  if (n >= 98 && n <= 99) return '98-99';
+  if (n >= 100 && n <= 104) return '100-104';
+  if (n >= 105 && n <= 106) return '105-106';
+  if (n >= 107 && n <= 108) return '107-108';
   return null;
 }
 
@@ -250,7 +258,7 @@ function parseApiDate(value){if(value==null||value==='')return null;if(typeof va
 function getReleaseDate(pc){const dateKeys=["end_time","ends_at","finish_time","finished_at","expires_at","expired_at","paid_to","time_end","session_end_time","session_ends_at","session_finish_time","current_session.end_time","current_session.ends_at","current_session.expires_at"];for(const key of dateKeys){const d=parseApiDate(getNestedField(pc,key));if(d)return d;}const secondsLeft=getNumberField(pc,["seconds_left","remaining_seconds","session_seconds_left","current_session.seconds_left","current_session.remaining_seconds"]);if(secondsLeft!=null&&secondsLeft>0)return new Date(Date.now()+secondsLeft*1000);const minutesLeft=getNumberField(pc,["minutes_left","remaining_minutes","time_left","session_minutes_left","current_session.minutes_left","current_session.remaining_minutes"]);if(minutesLeft!=null&&minutesLeft>0)return new Date(Date.now()+minutesLeft*60*1000);const spent=getNumberField(pc,["spent_minutes"]);const total=getNumberField(pc,["total_minutes"]);if(spent!=null&&total!=null&&total>spent)return new Date(Date.now()+(total-spent)*60*1000);return null;}
 function formatTimeRemaining(releaseDate){if(!releaseDate)return "—";const diffMs=releaseDate.getTime()-Date.now();if(diffMs<=0)return "Сейчас";const totalSec=Math.floor(diffMs/1000);if(totalSec<60)return totalSec+" сек";const totalMin=Math.floor(totalSec/60);if(totalMin<60)return totalMin+" мин";const h=Math.floor(totalMin/60);const m=totalMin%60;return m===0?(h+" ч"):(h+" ч "+m+" мин");}
 function cardClass(remaining){if(!remaining||remaining==="—")return "is-empty";if(remaining==="Сейчас")return "is-now";const m=remaining.match(/^(\d+)\s*мин/);if(m&&Number(m[1])<=5)return "is-urgent";return "";}
-function isBusy(pc){if(pc?.map_status==null||pc.map_status==='')return false;const statusId=Number(pc.map_status);return [0,1,2,3,4].includes(statusId);}
+function isBusy(pc){const n=Number(pc?.num);if(Number.isFinite(n)&&n>=31&&n<=35)return false;if(pc?.map_status==null||pc.map_status==='')return false;const statusId=Number(pc.map_status);return [0,1,2,3,4].includes(statusId);}
 const BACKEND_URL="";
 async function getToken(){const now=Date.now();if(cachedToken&&(now-cachedTokenAt)<TOKEN_REFRESH_MS)return cachedToken;try{const stored=localStorage.getItem(TOKEN_STORAGE_KEY);if(stored){const parsed=JSON.parse(stored);if(parsed?.token&&parsed?.createdAt&&(now-parsed.createdAt)<TOKEN_REFRESH_MS){cachedToken=parsed.token;cachedTokenAt=parsed.createdAt;return cachedToken;}}}catch{}    try{const res=await fetch(BACKEND_URL+'/api/token?_muhamedkhanova=1',{method:'GET'});if(!res.ok)throw new Error('token HTTP '+res.status);const json=await res.json();const token=json?.token;if(!token)throw new Error('no token in response');cachedToken=token;cachedTokenAt=now;try{localStorage.setItem(TOKEN_STORAGE_KEY,JSON.stringify({token,createdAt:now}));}catch{}return token;}catch(err){console.warn('getToken failed:',err);return null;}}
 const MAP_API_URL="https://muhamedkhanova.app.enes.tech";
@@ -360,7 +368,7 @@ setInterval(tickTimers,1000);
 
 
 
-<script src="muhapp.js?v=20261205-1"></script>
+<script src="muhapp.js?v=20261218-2"></script>
 </body>
 </html>
 
